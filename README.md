@@ -20,12 +20,12 @@
 ## 🎬 Project Demo
 
 <p align="center">
-  <a href="./20261210-0741-00.1756932.mp4">
-    <img src="./demo-preview.gif" alt="Animated preview of the IVORY & INK website demo — click to open the full video" width="800" />
+  <a href="https://github.com/kruthigr-gif/-IVORY-INK/blob/main/20261210-0741-00.1756932.mp4">
+    <img src="https://img.shields.io/badge/▶_WATCH_PROJECT_DEMO-MP4-b49b66?style=for-the-badge&logoColor=white" alt="Watch the project demo" />
   </a>
 </p>
 
-**Click the animated preview to open the full 92-second video.**
+**[Open the project demo on GitHub](https://github.com/kruthigr-gif/-IVORY-INK/blob/main/20261210-0741-00.1756932.mp4)** — GitHub will display the video player when the file is opened.
 
 ---
 
