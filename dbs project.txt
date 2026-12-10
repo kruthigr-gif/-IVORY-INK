@@ -1,0 +1,10 @@
+navbar: Hierarchy  Men > (Shirts,jeans,jackets,etc), Women > (Dresses,tops,jeans,etc), Kids(pants,tops,night wear,etc).
+​filter-(size, color, style, sleeve_length, length(basically measurement),occasion,material,stock).
+Products: Clothing details (name, description,brand id, base price,category name,arrival date,offers,stock,colour,size,reviews(name,ratings,comment).
+Users: Customer accounts-gmail.number,address,name,password
+CartItems: Items in carts.
+​Orders: order id,total id,discount amount,final amout,order status,payment status.
+Payments: Transactions (UPI, COD) method,id,amount,status
+menu bar:bestseller,new releases,(help and settings-acc,customer servise,login),ordered
+shipping- shippment id,order id,tracking number,shipped date,delivery date
+wishlist-(if required)

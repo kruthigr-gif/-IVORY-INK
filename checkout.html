@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | IVORY & INK</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="brand-name">
+            <h1>IVORY & INK</h1>
+        </div>
+        <div class="logo-container">
+            <img src="imageslogo.png.png" class="logo">
+        </div>
+    </header>
+
+    <nav>
+        <ul id="navbar">
+            <li><a href="index.html">Home</a></li>
+
+            <li class="dropdown">
+                <a href="women.html">Women</a>
+                <ul class="dropdown-menu">
+                    <li><a href="women.html#traditional">Traditional</a></li>
+                    <li><a href="women.html#dresses">Dresses</a></li>
+                    <li><a href="women.html#coats">Coats</a></li>
+                    <li><a href="women.html#tops">Tops</a></li>
+                    <li><a href="women.html#jeans">Jeans</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="men.html">Men</a>
+                <ul class="dropdown-menu">
+                    <li><a href="men.html#traditional">Traditional</a></li>
+                    <li><a href="men.html#shirts">Shirts</a></li>
+                    <li><a href="men.html#jackets">Jackets</a></li>
+                    <li><a href="men.html#jeans">Jeans</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="kids.html">Kids</a>
+                <ul class="dropdown-menu">
+                    <li><a href="kids.html#girl">Girl</a></li>
+                    <li><a href="kids.html#boy">Boy</a></li>
+                </ul>
+            </li>
+
+            <li><a href="#" onclick="showCartModal()"><i class="fas fa-shopping-cart"></i></a></li>
+            <li><a href="#"><i class="fas fa-search"></i></a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <section class="section-p1">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h1 style="text-align: center; margin-bottom: 40px; color: #1a1a1a;">Checkout</h1>
+
+            <div id="checkout-items" style="margin-bottom: 40px;">
+                <!-- Items will be populated by JavaScript -->
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+                <!-- Billing Information -->
+                <div>
+                    <h2 style="margin-bottom: 20px; color: #1a1a1a;">Billing Information</h2>
+                    <form id="checkout-form">
+                        <div style="margin-bottom: 15px;">
+                            <label for="name" style="display: block; margin-bottom: 5px; font-weight: 500;">Full Name</label>
+                            <input type="text" id="name" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                        </div>
+
+                        <div style="margin-bottom: 15px;">
+                            <label for="email" style="display: block; margin-bottom: 5px; font-weight: 500;">Email</label>
+                            <input type="email" id="email" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                        </div>
+
+                        <div style="margin-bottom: 15px;">
+                            <label for="phone" style="display: block; margin-bottom: 5px; font-weight: 500;">Phone</label>
+                            <input type="tel" id="phone" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                        </div>
+
+                        <div style="margin-bottom: 15px;">
+                            <label for="address" style="display: block; margin-bottom: 5px; font-weight: 500;">Address</label>
+                            <textarea id="address" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; min-height: 80px;"></textarea>
+                        </div>
+
+                        <div style="margin-bottom: 15px;">
+                            <label for="city" style="display: block; margin-bottom: 5px; font-weight: 500;">City</label>
+                            <input type="text" id="city" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                        </div>
+
+                        <div style="margin-bottom: 15px;">
+                            <label for="zip" style="display: block; margin-bottom: 5px; font-weight: 500;">ZIP Code</label>
+                            <input type="text" id="zip" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div>
+                    <h2 style="margin-bottom: 20px; color: #1a1a1a;">Order Summary</h2>
+                    <div id="order-summary" style="background: #f8f8f8; padding: 20px; border-radius: 8px;">
+                        <!-- Summary will be populated by JavaScript -->
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <button id="place-order-btn" style="width: 100%; padding: 15px; background: #b49b66; color: white; border: none; border-radius: 4px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.3s;">
+                            Place Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // Checkout specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkoutCart = JSON.parse(localStorage.getItem('checkoutCart')) || [];
+            const checkoutItems = document.getElementById('checkout-items');
+            const orderSummary = document.getElementById('order-summary');
+            const placeOrderBtn = document.getElementById('place-order-btn');
+
+            if (checkoutCart.length === 0) {
+                checkoutItems.innerHTML = '<p>No items in checkout. <a href="kids.html">Continue shopping</a></p>';
+                return;
+            }
+
+            // Display checkout items
+            let itemsHTML = '<h3>Items in Your Order</h3>';
+            let total = 0;
+
+            checkoutCart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                itemsHTML += `
+                    <div style="display: flex; align-items: center; margin-bottom: 15px; padding: 15px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                        <img src="${item.image}" alt="${item.name}" style="width: 80px; height: 80px; object-fit: cover; margin-right: 15px; border-radius: 4px;">
+                        <div style="flex: 1;">
+                            <h4 style="margin: 0; font-size: 16px;">${item.name}</h4>
+                            <p style="margin: 5px 0; color: #666;">Quantity: ${item.quantity}</p>
+                            <p style="margin: 0; color: #b49b66; font-weight: bold;">₹${itemTotal.toFixed(2)}</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            checkoutItems.innerHTML = itemsHTML;
+
+            // Order summary
+            const shipping = total > 1000 ? 0 : 100; // Free shipping over ₹1000
+            const finalTotal = total + shipping;
+
+            orderSummary.innerHTML = `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span>Subtotal:</span>
+                    <span>₹${total.toFixed(2)}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span>Shipping:</span>
+                    <span>${shipping === 0 ? 'FREE' : '₹' + shipping}</span>
+                </div>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid #ddd;">
+                <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: bold;">
+                    <span>Total:</span>
+                    <span>₹${finalTotal.toFixed(2)}</span>
+                </div>
+            `;
+
+            // Place order functionality
+            placeOrderBtn.addEventListener('click', function() {
+                const form = document.getElementById('checkout-form');
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+
+                // Simulate order placement
+                placeOrderBtn.textContent = 'Processing...';
+                placeOrderBtn.disabled = true;
+
+                setTimeout(() => {
+                    // Clear cart and checkout cart
+                    localStorage.removeItem('cart');
+                    localStorage.removeItem('checkoutCart');
+
+                    // Show success message
+                    document.body.innerHTML = `
+                        <div style="display: flex; justify-content: center; align-items: center; height: 100vh; background: #f8f8f8;">
+                            <div style="text-align: center; background: white; padding: 50px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                                <i class="fas fa-check-circle" style="font-size: 64px; color: #28a745; margin-bottom: 20px;"></i>
+                                <h1 style="color: #1a1a1a; margin-bottom: 10px;">Order Placed Successfully!</h1>
+                                <p style="color: #666; margin-bottom: 30px;">Thank you for shopping with IVORY & INK. Your order has been placed and will be processed soon.</p>
+                                <a href="index.html" style="display: inline-block; padding: 12px 24px; background: #b49b66; color: white; text-decoration: none; border-radius: 4px; font-weight: 500;">Continue Shopping</a>
+                            </div>
+                        </div>
+                    `;
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+
+</html>
