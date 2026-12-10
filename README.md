@@ -20,14 +20,12 @@
 ## 🎬 Project Demo
 
 <p align="center">
-  <video src="./20261210-0741-00.1756932.mp4" controls width="800">
-    Your browser does not support embedded video.
-  </video>
+  <a href="https://github.com/kruthigr-gif/-IVORY-INK/blob/main/20261210-0741-00.1756932.mp4">
+    <img src="https://img.shields.io/badge/▶_WATCH_PROJECT_DEMO-MP4-b49b66?style=for-the-badge&logoColor=white" alt="Watch the project demo" />
+  </a>
 </p>
 
-<p align="center">
-  <a href="./20261210-0741-00.1756932.mp4"><strong>▶ Watch / Download the Project Demo</strong></a>
-</p>
+**[Open the project demo on GitHub](https://github.com/kruthigr-gif/-IVORY-INK/blob/main/20261210-0741-00.1756932.mp4)** — GitHub will display the video player when the file is opened.
 
 ---
 
